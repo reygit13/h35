@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Bank</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f2f5f7;
+            padding: 30px
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: auto;
+            max-width: 450px;
+            border-radius: 15px
+        }
+
+        a {
+            display: block;
+            padding: 15px;
+            margin: 10px;
+            background: #eee;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #222
+        }
+
+        #balance {
+            font-size: 40px;
+            font-weight: bold
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>🏦 My Bank</h1>
+        <h2>Balance</h2>
+        <div id="balance">₹0</div>
+        <a href="update incomeexpense.html">➕ Add Income / Expense</a>
+        <a href="transactionhistory.html">📋 Transaction History</a>
+        <a href="calculator.html">🧮 Calculator</a>
+    </div>
+
+    <script>
+        let income = Number(localStorage.income || 0);
+        let expense = Number(localStorage.expense || 0);
+        document.getElementById("balance").textContent = "₹" + (income - expense);
+    </script>
+</body>
+
+</html>

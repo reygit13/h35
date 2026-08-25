@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Transaction</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f2f5f7;
+            padding: 30px
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            max-width: 450px;
+            margin: auto;
+            border-radius: 15px
+        }
+
+        input,
+        button {
+            padding: 12px;
+            margin: 7px;
+            border-radius: 8px;
+            border: 1px solid #ccc
+        }
+
+        button {
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>💰 Add Transaction</h1>
+
+        <input id="name" placeholder="Description">
+        <br>
+        <input id="amount" type="number" placeholder="Amount">
+        <br>
+
+        <button onclick="add('income')">➕ Income</button>
+        <button onclick="add('expense')">➖ Expense</button>
+
+        <br><br>
+        <a href="Home.html">🏠 Home</a>
+    </div>
+
+    <script>
+        function add(type) {
+            let name = document.getElementById("name").value;
+            let amount = Number(document.getElementById("amount").value);
+            if (!name || !amount) return;
+
+            let transactions = JSON.parse(localStorage.transactions || "[]");
+            transactions.push({ name, amount, type });
+            localStorage.transactions = JSON.stringify(transactions);
+
+            localStorage[type] = Number(localStorage[type] || 0) + amount;
+
+            document.getElementById("name").value = "";
+            document.getElementById("amount").value = "";
+            alert("Transaction added!");
+        }
+    </script>
+</body>
+
+</html>

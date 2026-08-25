@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Transactions</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f2f5f7;
+            padding: 30px
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 15px
+        }
+
+        p {
+            padding: 12px;
+            background: #eee;
+            border-radius: 8px
+        }
+
+        .green {
+            color: green
+        }
+
+        .red {
+            color: red
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>📋 Transaction History</h1>
+        <div id="list"></div>
+        <a href="Home.html">🏠 Home</a>
+    </div>
+
+    <script>
+        let data = JSON.parse(localStorage.transactions || "[]");
+        let list = document.getElementById("list");
+
+        if (!data.length) list.innerHTML = "<p>No transactions yet.</p>";
+
+        data.forEach(x => {
+            let p = document.createElement("p");
+            p.className = x.type == "income" ? "green" : "red";
+            p.textContent = (x.type == "income" ? "➕ " : "➖ ") + x.name + " - ₹" + x.amount;
+            list.appendChild(p);
+        });
+    </script>
+</body>
+
+</html>
